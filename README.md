@@ -43,9 +43,7 @@ terkini (feedback) agar dashboard selalu sesuai dengan kondisi perangkat yang se
 ```
 .
 ├── README.md
-├── video-demo-level1
-├── video-demo-level2
-├── video-demo-level3
+├── video-demo-level3.7z
 ├── level1/
 │   ├── sketch.ino
 │   ├── diagram.json
@@ -73,6 +71,14 @@ terkini (feedback) agar dashboard selalu sesuai dengan kondisi perangkat yang se
 | Level 1 | https://wokwi.com/projects/481986230566239233 |
 | Level 2 | https://wokwi.com/projects/481987462330689537 |
 | Level 3 | https://wokwi.com/projects/481996455794936833 |
+
+## Link Video Demo
+
+| Level   | Link                                          |
+| ------- | --------------------------------------------- |
+| Level 1 | https://drive.google.com/file/d/1ogTOFz4_d2KCG1QMIsIt8pWxarH6tV6X/view?usp=sharing |
+| Level 2 | https://drive.google.com/file/d/1Ez6jwSBxI6_QuoEJ5r-SREgFi86BNRJ9/view?usp=sharing |
+| Level 3 | https://drive.google.com/file/d/1iyCwNWq0H1O9JfJmK8kBg9zCo2ETo5Dt/view?usp=sharing |
 
 ## Daftar Topik MQTT
 
