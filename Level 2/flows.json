@@ -1,0 +1,307 @@
+[
+    {
+        "id": "l2_tab",
+        "type": "tab",
+        "label": "Challenge Level 2",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "l2_in_suhu",
+        "type": "mqtt in",
+        "z": "l2_tab",
+        "name": "Suhu dari ESP32",
+        "topic": "iot/2410010364/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "l2_broker",
+        "inputs": 0,
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "l2_parse"
+            ]
+        ]
+    },
+    {
+        "id": "l2_parse",
+        "type": "function",
+        "z": "l2_tab",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 400,
+        "y": 80,
+        "wires": [
+            [
+                "l2_gauge",
+                "l2_cek_suhu"
+            ]
+        ]
+    },
+    {
+        "id": "l2_gauge",
+        "type": "ui_gauge",
+        "z": "l2_tab",
+        "name": "Suhu",
+        "group": "l2_g_mon",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 620,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "l2_cek_suhu",
+        "type": "function",
+        "z": "l2_tab",
+        "name": "Cek Suhu > 35",
+        "func": "var t = Number(msg.payload);\nif (t > 35) {\n  msg.color = \"red\";\n  msg.payload = \"PERINGATAN! Suhu tinggi: \" + t + \" °C\";\n} else {\n  msg.color = \"green\";\n  msg.payload = \"Suhu normal: \" + t + \" °C\";\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 400,
+        "y": 130,
+        "wires": [
+            [
+                "l2_txt_notif"
+            ]
+        ]
+    },
+    {
+        "id": "l2_txt_notif",
+        "type": "ui_text",
+        "z": "l2_tab",
+        "group": "l2_g_mon",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Notifikasi Suhu",
+        "label": "Notifikasi",
+        "format": "<font color=\"{{msg.color}}\"><b>{{msg.payload}}</b></font>",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 130,
+        "wires": []
+    },
+    {
+        "id": "l2_in_alarm",
+        "type": "mqtt in",
+        "z": "l2_tab",
+        "name": "Alarm dari ESP32",
+        "topic": "iot/2410010364/alarm/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "l2_broker",
+        "inputs": 0,
+        "x": 170,
+        "y": 180,
+        "wires": [
+            [
+                "l2_fn_alarm"
+            ]
+        ]
+    },
+    {
+        "id": "l2_fn_alarm",
+        "type": "function",
+        "z": "l2_tab",
+        "name": "Warna Alarm",
+        "func": "if (msg.payload === \"ALARM\") {\n  msg.color = \"red\";\n  msg.payload = \"ALARM! Suhu > 35 °C\";\n} else {\n  msg.color = \"green\";\n  msg.payload = \"NORMAL\";\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 400,
+        "y": 180,
+        "wires": [
+            [
+                "l2_txt_alarm"
+            ]
+        ]
+    },
+    {
+        "id": "l2_txt_alarm",
+        "type": "ui_text",
+        "z": "l2_tab",
+        "group": "l2_g_mon",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Alarm ESP32",
+        "label": "Alarm ESP32",
+        "format": "<font color=\"{{msg.color}}\"><b>{{msg.payload}}</b></font>",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "l2_sw_led",
+        "type": "ui_switch",
+        "z": "l2_tab",
+        "name": "Kontrol LED",
+        "label": "LED (GPIO 2)",
+        "tooltip": "",
+        "group": "l2_g_ctl",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010364/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 260,
+        "wires": [
+            [
+                "l2_mqtt_out"
+            ]
+        ]
+    },
+    {
+        "id": "l2_sl_pwm",
+        "type": "ui_slider",
+        "z": "l2_tab",
+        "name": "PWM LED",
+        "label": "PWM LED (0-255)",
+        "tooltip": "",
+        "group": "l2_g_ctl",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "iot/2410010364/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "x": 170,
+        "y": 310,
+        "wires": [
+            [
+                "l2_mqtt_out"
+            ]
+        ]
+    },
+    {
+        "id": "l2_mqtt_out",
+        "type": "mqtt out",
+        "z": "l2_tab",
+        "name": "Perintah ke ESP32",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "l2_broker",
+        "x": 470,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "l2_in_st_led",
+        "type": "mqtt in",
+        "z": "l2_tab",
+        "name": "Status LED",
+        "topic": "iot/2410010364/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "l2_broker",
+        "inputs": 0,
+        "x": 170,
+        "y": 540,
+        "wires": [
+            [
+                "l2_txt_st_led"
+            ]
+        ]
+    },
+    {
+        "id": "l2_txt_st_led",
+        "type": "ui_text",
+        "z": "l2_tab",
+        "group": "l2_g_ctl",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "l2_broker",
+        "type": "mqtt-broker",
+        "name": "EMQX Publik",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "l2_g_mon",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "l2_uitab",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "l2_g_ctl",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "l2_uitab",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "l2_uitab",
+        "type": "ui_tab",
+        "name": "Challenge Level 2",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "331666716f80d138",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
